@@ -1,4 +1,4 @@
-# TypeScript Express.js API 02 - Starter
+# News Nexus Ollama Queuer
 
 This is a TypeScript Express.js API project. This is my starter project for all Express.js API projects.
 
