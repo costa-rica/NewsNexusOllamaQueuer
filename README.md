@@ -48,3 +48,55 @@ touch src/app.ts
 
 - `npm run dev` to start the development server
 - `npm run build` to build the project, then `npm start` to start the production server
+
+## Project Specification — NewsNexusOllamaQueuer
+
+This project is an ExpressJS + TypeScript API designed to queue requests to a local Ollama model (`mistral:instruct`). It runs on a Mac mini with 8GB RAM and 250GB storage.
+
+### Authentication
+
+API authentication is enforced via an `API_TOKEN` and `API_SECRET` stored securely in a `.env` file. These credentials are validated by middleware on incoming requests to protect the API endpoints.
+
+### Directory Structure Updates
+
+- `src/routes/articles.ts` — defines the article-related API routes.
+- `src/modules/verifyApiAuth.ts` — middleware module for API token and secret verification.
+- `src/templates/context/` — contains prompt templates used to inject article title and abstract for Ollama requests.
+
+### Queueing Behavior
+
+To manage Ollama model usage, the API ensures only one message is sent to Ollama at a time. Incoming requests are queued and processed sequentially, preventing concurrent calls and ensuring orderly handling.
+
+### Endpoint Specification
+
+- **POST** `/articles/analyze-relevancy`
+
+  Request body:
+
+  ```json
+  {
+    "api_token": "<string>",
+    "api_secret": "<string>",
+    "article_title": "<string>",
+    "article_abstract": "<string>"
+  }
+  ```
+
+  The endpoint uses regex to inject the provided `article_title` and `article_abstract` into a context file prompt template, then sends this prompt to the local Ollama model.
+
+  The response is formatted as:
+
+  ```
+  Relevance score: <<score>>
+  United States score: <<score>>
+  ```
+
+  Both scores are on a 0–10 scale, where 0 indicates no relevance and 10 indicates very high relevance.
+
+### Ollama Integration
+
+Ollama runs locally on port 11434. The app interacts with it via HTTP POST requests to `/api/generate`, sending the constructed prompt and receiving the model's output.
+
+### Base Project
+
+This project builds on the `TypeScriptExpressJsAPI02starter` as its foundation, extending it with the described functionality for queued Ollama model interactions and secured API access.
