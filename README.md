@@ -97,6 +97,29 @@ To manage Ollama model usage, the API ensures only one message is sent to Ollama
 
 Ollama runs locally on port 11434. The app interacts with it via HTTP POST requests to `/api/generate`, sending the constructed prompt and receiving the model's output.
 
+To communicate with the Ollama API directly:
+
+- Verify the Ollama service is running by sending a simple GET request:
+
+  ```bash
+  curl http://localhost:11434
+  ```
+
+- To generate a response from the model, send a POST request to the `/api/generate` endpoint with JSON specifying the model and prompt. For example:
+
+  ```bash
+  curl -X POST http://localhost:11434/api/generate \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "mistral:instruct",
+      "prompt": "Your prompt text here"
+    }'
+  ```
+
+- The model used is `mistral:instruct`.
+
+- Any client (including Claude or other code) should POST to `http://localhost:11434/api/generate` with the header `Content-Type: application/json`, sending the JSON body with the model and prompt, and then parse the plain text response to extract the relevance scorßes.
+
 ### Base Project
 
 This project builds on the `TypeScriptExpressJsAPI02starter` as its foundation, extending it with the described functionality for queued Ollama model interactions and secured API access.

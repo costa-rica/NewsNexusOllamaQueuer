@@ -14,5 +14,3 @@ export function verifyCheckDirectoryExists(): void {
 		}
 	});
 }
-
-ß

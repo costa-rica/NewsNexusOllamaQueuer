@@ -16,7 +16,8 @@ import {
 } from "./modules/onStartUp";
 
 import indexRouter from "./routes/index";
-
+import articlesRouter from "./routes/articles";
+import queueStatusRouter from "./routes/queueStatus";
 
 // Verify and create necessary directories first
 verifyCheckDirectoryExists();
@@ -36,6 +37,8 @@ app.use(
 
 // Register routes
 app.use("/", indexRouter);
+app.use("/articles", articlesRouter);
+app.use("/queue-status", queueStatusRouter);
 
 
 

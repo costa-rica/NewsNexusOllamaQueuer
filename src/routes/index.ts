@@ -24,4 +24,8 @@ router.get("/", (req: Request, res: Response) => {
 	}
 });
 
+router.get("/ping", (req: Request, res: Response) => {
+	res.send("pong - from NewsNexusOllamaQueuer");
+});
+
 export default router;
