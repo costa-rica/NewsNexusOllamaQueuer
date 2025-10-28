@@ -2,6 +2,11 @@
 
 This is a TypeScript Express.js API project. This is my starter project for all Express.js API projects.
 
+## Ollama
+- start ollama from terminal: `brew services start ollama`
+- stop ollama from terminal: `brew services stop ollama`
+- check ollama status from terminal: `brew services info ollama`, `curl http://localhost:11434`
+
 ## Set up
 
 1. mkdir TypeScriptExpressJsAPI02starter and `npm init -y`
