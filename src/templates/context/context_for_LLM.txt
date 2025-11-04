@@ -30,6 +30,8 @@ electrical fire
 playground accident
 toxic chemical
 
+Also the article must clearly indicate the state the event occurred in. If it is not in the United States, the score should be 5.
+
 The response should be in the following format, no other context:
 ```
 Relevance score: << score >>

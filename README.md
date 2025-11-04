@@ -128,3 +128,22 @@ To communicate with the Ollama API directly:
 ### Base Project
 
 This project builds on the `TypeScriptExpressJsAPI02starter` as its foundation, extending it with the described functionality for queued Ollama model interactions and secured API access.
+
+## ecosystem file
+```js
+module.exports = {
+	apps: [
+		{
+			name: "NewsNexusOllamaQueuer",
+			script: "dist/server.js",
+			cwd: "/Users/nick/Documents/NewsNexusOllamaQueuer/",
+			log_date_format: "YYYY-MM-DD HH:mm Z",
+			env: {
+				NODE_ENV: "production",
+				PORT: 8001, // The port the app will listen on
+			},
+		},
+		// Add more apps here as needed
+	],
+};
+```
